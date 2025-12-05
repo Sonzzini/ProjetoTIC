@@ -6,12 +6,20 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct ProjetoTICApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
-    }
+	private let container: ModelContainer
+	
+	init() {
+		let schema = Schema([Entry.self])
+		self.container = try! ModelContainer(for: schema)
+	}
+	
+	var body: some Scene {
+		WindowGroup {
+			HomeView(modelContext: container.mainContext)
+		}
+	}
 }
