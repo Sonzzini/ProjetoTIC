@@ -35,7 +35,7 @@ struct EntryDetailView: View {
 			Button {
 				helpfulnessViewModel.helpfulnessSheetIsPresented.toggle()
 			} label: {
-				Text("Was this helpful?")
+				Text("Os Emojis foram bons?")
 					.foregroundStyle(.blue)
 			}
 		}
@@ -60,6 +60,10 @@ struct EntryDetailView: View {
 		.sheet(isPresented: $helpfulnessViewModel.helpfulnessSheetIsPresented) {
 			HelpfulnessView(helpfulnessViewModel: helpfulnessViewModel)
 				.presentationDetents([.medium])
+				.presentationDragIndicator(.visible)
+				.presentationBackground(
+					Design.Colors.background
+				)
 		}
 	}
 }
